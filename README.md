@@ -133,6 +133,21 @@ python train_hb.py --data DATA --masks OUT --artifacts ../backend/hemavision/art
 
 **More varied data would help most.** The SEWA dataset (`sewa-rural-care/anemia-survey-dataset` on Hugging Face) is far larger. It needs an approved application and is licensed for non-commercial use only (CC BY-NC 4.0). After that, the next steps are a white reference card in the frame and a trial with paired blood tests on the phones you plan to use.
 
+### Earlier studies
+
+These came from the reading list of the earlier `hemavision-ai` version. Each was checked against its abstract or full text in December 2026. Two had been credited to the wrong authors before; the credits below are correct.
+
+- Collings S, et al. *Non-invasive detection of anaemia using digital photographs of the conjunctiva.* PLoS One 2016;11(4):e0153286. [doi](https://doi.org/10.1371/journal.pone.0153286). 94 patients. Erythema index (log red − log green) of the inner eyelid tracks Hb (r² = 0.27). It has no a* term and no Hb formula like the one the first HemaVision version used.
+- Dimauro G, Caivano D, Girardi F. *A new method and a non-invasive device to estimate anemia based on digital images of the conjunctiva.* IEEE Access 2018;6:46968–75. [doi](https://doi.org/10.1109/ACCESS.2018.2867110). 113 people; CIELAB a* of the conjunctiva vs Hb gives r = 0.49.
+- Dimauro G, et al. *Detecting clinical signs of anaemia from digital images of the palpebral conjunctiva.* IEEE Access 2019;7:113488–98. [doi](https://doi.org/10.1109/ACCESS.2019.2932274). 102 people; erythema index and a* used together to classify anaemia.
+- Suner S, et al. *Prediction of anemia and estimation of hemoglobin concentration using a smartphone camera.* PLoS One 2021;16(7):e0253495. [doi](https://doi.org/10.1371/journal.pone.0253495). 344 emergency patients; 72.6% accuracy in validation.
+- Zhao L, et al. *Prediction of anemia in real-time using a smartphone camera processing conjunctival images.* PLoS One 2024;19(5):e0302883. [doi](https://doi.org/10.1371/journal.pone.0302883). 426 patients analysed; AUC 0.92 at 7 g/dL and 0.90 at 9 g/dL, but individual Hb estimates were off by up to about ±4.8 g/dL.
+- Kato S, et al. *Machine/deep learning-assisted hemoglobin level prediction using palpebral conjunctival images.* Br J Haematol 2024;205(4):1590–98. [doi](https://doi.org/10.1111/bjh.19621). 150 phone images with U-Net segmentation, as here; Hb correlation r = 0.44 and only 13–20% sensitivity for anaemia.
+- Sehar N, Krishnamoorthi N, Vinoth Kumar C. *Deep learning model-based detection of anemia from conjunctiva images.* Healthc Inform Res 2025;31(1):57–65. [doi](https://doi.org/10.4258/hir.2025.31.1.57). AUC 0.97, but on 764 images expanded to 4,315 with generated ones, so it says little about new patients.
+- Mannino RG, et al. *Smartphone app for non-invasive detection of anemia using only patient-sourced photos.* Nat Commun 2018;9:4924. [doi](https://doi.org/10.1038/s41467-018-07262-2). Fingernail beds, not the eyelid; ±2.4 g/dL.
+- Ghosal S, et al. *sHEMO: smartphone spectroscopy for blood hemoglobin level monitoring in smart anemia-care.* IEEE Sens J 2021;21(6):8520–29. [doi](https://doi.org/10.1109/JSEN.2020.3044386). Finds the conjunctiva on the phone; 65 people.
+- Dawson JB, et al. *A theoretical and experimental study of light absorption and scattering by in vivo skin.* Phys Med Biol 1980;25(4):695–709. [doi](https://doi.org/10.1088/0031-9155/25/4/008). The physics behind reflectance-based erythema and haemoglobin indices.
+
 ## Credits
 
 - Training data: *Eyes-defy-anemia*, IEEE DataPort, [doi:10.21227/t5s2-4j73](https://doi.org/10.21227/t5s2-4j73), CC BY 4.0. The models here are derived from it.
