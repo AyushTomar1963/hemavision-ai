@@ -89,6 +89,8 @@ Open <http://localhost:3000>. Browsers only allow the camera on `localhost` or o
 | `BACKEND_URL` | frontend | `http://127.0.0.1:8000` |
 | `ALLOWED_ORIGINS` | backend | `http://localhost:3000` |
 
+To put it online (Render or Railway for the backend, Vercel for the frontend), see [`DEPLOY.md`](DEPLOY.md).
+
 ### API
 
 `POST /analyze` takes multipart form data: `file` (1–8 images of the same eye) and `population`, which is one of `woman`, `man`, `pregnant_t1`, `pregnant_t2`, `pregnant_t3`, `child_6_23m`, `child_24_59m`, `child_5_11y` or `child_12_14y`.
