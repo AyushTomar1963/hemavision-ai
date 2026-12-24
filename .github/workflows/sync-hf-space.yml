@@ -1,0 +1,40 @@
+# Copies the backend to the Hugging Face Space whenever main changes.
+# Needs two settings in this GitHub repo (Settings > Secrets and variables > Actions):
+#   secret   HF_TOKEN  - a Hugging Face access token with write access to the Space
+#   variable HF_SPACE  - the Space id, e.g. your-hf-username/hemavision-api
+# Until both are set, the job is skipped.
+name: Sync backend to Hugging Face Space
+
+on:
+  push:
+    branches: [main]
+    paths: ["backend/**", "deploy/huggingface/**", ".github/workflows/sync-hf-space.yml"]
+  workflow_dispatch:
+
+jobs:
+  sync:
+    if: ${{ vars.HF_SPACE != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the Space folder
+        run: |
+          mkdir space
+          cp -r backend/hemavision backend/main.py backend/requirements.txt backend/Dockerfile backend/.dockerignore space/
+          cp deploy/huggingface/README.md space/README.md
+      - name: Push to the Space
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_SPACE: ${{ vars.HF_SPACE }}
+        run: |
+          pip install --quiet "huggingface_hub>=0.25"
+          python - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+          HfApi(token=os.environ["HF_TOKEN"]).upload_folder(
+              folder_path="space",
+              repo_id=os.environ["HF_SPACE"],
+              repo_type="space",
+              commit_message="Sync backend from GitHub",
+          )
+          PY

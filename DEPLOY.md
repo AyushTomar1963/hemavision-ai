@@ -15,6 +15,16 @@ The backend needs no torch. Its models are small files in `backend/hemavision/ar
 
 ## 1. Backend
 
+### Hugging Face Spaces (free, no card)
+
+The backend runs as a Docker Space from `backend/Dockerfile`. Free CPU Spaces sleep after a while without visits, so the first scan after a break is slow.
+
+1. Make a Hugging Face account and create a new Space: SDK **Docker**, hardware **CPU basic (free)**, for example named `hemavision-api`.
+2. In this GitHub repo, under **Settings → Secrets and variables → Actions**, add the secret `HF_TOKEN` (a Hugging Face access token with write access) and the variable `HF_SPACE` (for example `your-hf-username/hemavision-api`).
+3. Run the **Sync backend to Hugging Face Space** workflow from the Actions tab. It copies `backend/` and `deploy/huggingface/README.md` into the Space, which then builds.
+4. In the Space's **Settings → Variables**, set `ALLOWED_ORIGINS` to your Vercel URL.
+5. The backend URL is `https://<username>-hemavision-api.hf.space`. Put it into Vercel as `BACKEND_URL`.
+
 ### Render
 
 1. On <https://render.com>, choose **New → Blueprint** and pick this repository. Render reads `render.yaml`.
